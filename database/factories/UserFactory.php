@@ -24,12 +24,23 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'name'     => fake()->name(),
+            'email'    => fake()->unique()->safeEmail(),
+            'password' => Hash::make('password'),
+            'role'     => 'master', // по умолчанию мастер
         ];
+    }
+
+    // Удобный метод для создания диспетчера
+    public function dispatcher(): static
+    {
+        return $this->state(['role' => 'dispatcher']);
+    }
+
+    // Удобный метод для создания мастера
+    public function master(): static
+    {
+        return $this->state(['role' => 'master']);
     }
 
     /**
